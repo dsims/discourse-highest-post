@@ -23,7 +23,9 @@ after_initialize do
                    class_name: "Post"
     end
   end
-  Topic.prepend HighestPost
+  reloadable_patch do
+    ::Topic.prepend ::HighestPost
+  end
   register_topic_preloader_associations(:highest_post)
   add_to_serializer(:topic_list_item, :highest_post_excerpt) do
     ActionController::Base.helpers.strip_tags(object.highest_post&.excerpt)
